@@ -121,6 +121,11 @@ LOCAL_CPPFLAGS=-DANDROID_MAJOR=$(ANDROID_MAJOR) -DANDROID_MINOR=$(ANDROID_MINOR)
 LOCAL_MODULE_TAGS := optional
 LOCAL_MODULE := libdroidmedia
 
+ifeq ($(ANDROID_MAJOR),5)
+LOCAL_CPPFLAGS += -std=gnu++11
+LOCAL_SHARED_LIBRARIES += libc++
+endif
+
 ifeq ($(shell test $(ANDROID_MAJOR) -ge 7 && echo true),true)
 LOCAL_C_INCLUDES := frameworks/native/include/media/openmax \
                     frameworks/native/include/media/hardware
@@ -142,6 +147,9 @@ ifeq ($(ANDROID_MAJOR),$(filter $(ANDROID_MAJOR),9))
 LOCAL_C_INCLUDES += frameworks/av/media/libmediaextractor/include
 endif
 
+ifeq ($(ANDROID_MAJOR),5)
+LOCAL_C_INCLUDES += external/libcxx/include
+endif
 include $(BUILD_SHARED_LIBRARY)
 
 include $(CLEAR_VARS)
